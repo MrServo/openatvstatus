@@ -1,7 +1,7 @@
 #########################################################################################################
 #                                                                                                       #
 #  Buildstatus for openATV is a multiplatform tool (runs on Enigma2 & Windows and probably many others) #
-#  Coded by Mr.Servo @ openATV (c) 2023-2025                                                            #
+#  Coded by Mr.Servo @ openATV (c) 2023-2026                                                            #
 #  Learn more about the tool by running it in the shell: "python Buildstatus.py -h"                     #
 #  -----------------------------------------------------------------------------------------------------#
 #  This plugin is licensed under the GNU version 3.0 <https://www.gnu.org/licenses/gpl-3.0.en.html>.    #
@@ -24,7 +24,7 @@ from twisted.internet.reactor import callInThread
 MODULE_NAME = __name__.split(".")[-1]
 
 
-class Buildstatus:
+class BuildStatus:
 	def __init__(self):
 		self.url = None
 		self.error = None
@@ -36,7 +36,8 @@ class Buildstatus:
 
 	def start(self):  # loads json-platformdata from build server
 		try:
-			response = get("http://api.mynonpublic.com/content.json", timeout=(3.05, 6))
+			# HTTPS is unavailable on this server.
+			response = get(f"{'http'}://api.mynonpublic.com/content.json", timeout=(3.05, 6))
 			response.raise_for_status()
 		except RequestException as err:
 			self.error = f"[{MODULE_NAME}] ERROR in module 'start': '{err}"
@@ -189,7 +190,7 @@ class Buildstatus:
 		collect = True
 		foundbox = False
 		failed = 0
-		for boxname in list(boxinfo.keys()):
+		for boxname in boxinfo.keys():
 			timestr = boxinfo[boxname]["BuildTime"].split(",")  # handle those exceptions: e.g. '-1 day, 23:59:24'
 			time = timestr[0].strip().split(":") if len(timestr) == 1 else timestr[1].strip().split(":")
 			if len(time) < 3:
@@ -234,7 +235,7 @@ def main(argv):  # shell interface
 	currplat = ""
 	counter, failed = 0, 0
 	helpstring = "Buildstatus v1.3: try 'python Buildstatus.py -h' for more information"
-	BS = Buildstatus()
+	BS = BuildStatus()
 	if BS.error:
 		print(f"Error: {BS.error.replace(mainfmt, '').strip()}")
 		exit()

@@ -12,9 +12,10 @@
 from Plugins.Plugin import PluginDescriptor
 from . import _  # for localized messages
 
+
 def main(session, **kwargs):
-	from .ui import ATVfavorites
-	session.open(ATVfavorites)
+	from .ui import ATVFavorites
+	session.open(ATVFavorites)
 
 
 def menu(menuid, **kwargs):
@@ -27,7 +28,7 @@ def Plugins(**kwargs):
 	return [
 		PluginDescriptor(
 			name=PLUGIN_NAME,
-			icon="plugin.png",
+			icon="icons/plugin.png",
 			description=PLUGIN_DESCRIPTION,
 			where=PluginDescriptor.WHERE_PLUGINMENU,
 			fnc=main
