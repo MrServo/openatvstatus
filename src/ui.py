@@ -38,7 +38,7 @@ from Tools.LoadPixmap import LoadPixmap
 
 # PLUGIN IMPORTS
 from . import _, __version__  # for localized messages
-from .buildstatus import BuildStatus
+from .Buildstatus import BuildStatus
 
 # PLUGIN GLOBALS
 BS = BuildStatus()
